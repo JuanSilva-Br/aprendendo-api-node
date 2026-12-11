@@ -7,7 +7,7 @@ router.get("/saudacao/:nome", (req, res) => {
     res.json(`Olá, ${nome} `)
 })
 
-router.get("/soma", (req, res) => {
+router.get("/soma", (req, res) => { // Rota com parametros a & b obrigatorios usando o req.query
     const strA = req.query.a?.trim();
     const strB = req.query.b?.trim();
 
