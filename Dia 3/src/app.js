@@ -1,4 +1,4 @@
-import  express, { Router }  from 'express';
+import  express  from 'express';
 import  {porta} from './configs/env.js';
 import utilidades from './routes/ultilidades.js'
 import diversos from './routes/diversos.js'

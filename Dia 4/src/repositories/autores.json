@@ -1,0 +1,15 @@
+[
+  { "id": 1,  "nome": "Machado de Assis",           "nacionalidade": "brasileira" },
+  { "id": 2,  "nome": "Clarice Lispector",          "nacionalidade": "brasileira" },
+  { "id": 3,  "nome": "Graciliano Ramos",           "nacionalidade": "brasileira" },
+  { "id": 4,  "nome": "Cecília Meireles",           "nacionalidade": "brasileira" },
+  { "id": 5,  "nome": "Carlos Drummond de Andrade", "nacionalidade": "brasileira" },
+  { "id": 6,  "nome": "Conceição Evaristo",         "nacionalidade": "brasileira" },
+  { "id": 7,  "nome": "Gabriel García Márquez",     "nacionalidade": "colombiana" },
+  { "id": 8,  "nome": "Jorge Luis Borges",          "nacionalidade": "argentina" },
+  { "id": 9,  "nome": "George Orwell",              "nacionalidade": "britânica" },
+  { "id": 10, "nome": "Jane Austen",                "nacionalidade": "britânica" },
+  { "id": 11, "nome": "Jeff Kinney",                "nacionalidade": "estadunidense" },
+  { "id": 12, "nome": "J. K. Rowling",              "nacionalidade": "britânica" },
+  { "id": 13, "nome": "Lima Barreto" }
+]
