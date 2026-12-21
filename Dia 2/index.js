@@ -50,7 +50,7 @@ app.get("/soma", (req, res) => {
        })
     }
      return res.json({ // Retorna o resultado se estiver tudo ok
-            resultado:  `${a + b}`
+            resultado:  a + b
         })
 })
 const livros = [{nome: "Diário de um Banana 1", id: 1}, {nome: "Vidas Secas", id: 2}, { nome: "Harry Porter", id: 3}]
