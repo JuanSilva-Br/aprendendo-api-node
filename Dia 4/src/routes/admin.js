@@ -1,5 +1,4 @@
 import { Router } from "express";
-import autores from '../repositories/autores.json' with { type: 'json' };
 import * as autoresController from "../controllers/autores.controller.js";
 
 

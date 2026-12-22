@@ -7,9 +7,10 @@ export function listarAutores(req, res){
 }
 
 export function buscarAutorPorId(req, res){
-    const id = Number(req.params.id)
+    
+    const autor = autoresService.buscarPorId(req.params.id)
+    return res.status(200).json(autor);
+  
+   
 
-    const autor = autoresService.buscarPorID(id)
-
-    res.status(200).json(autor);
 }

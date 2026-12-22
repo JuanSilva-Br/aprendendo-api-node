@@ -1,18 +1,27 @@
 import AppError from "../errors/AppError.js";
-import autores from "../repositories/autores.json" with {type: 'json'}
+import * as autoresRepository from "../repositories/autores.repository.js"
 
 export function buscarTodos(){
-    return autores;
+   
+    return autoresRepository.listarAutores()
 }
 
-export function buscarPorID(id){
-    if(!Number.isInteger(id) || id <= 0){
-        throw new AppError ("ID inválido", 400)
-    };
+export function buscarPorId(idTexto) {
+  
+  if (!/^\d+$/.test(idTexto)) {
+    throw new AppError("ID inválido", 400);
+  }
 
-    const autor = autores.find(autor => autor.id === id);
-    if(!autor){
-        throw new AppError("Autor não encontrado", 404)
-    };
-    return autor;
+  const id = Number(idTexto);
+  if (!Number.isSafeInteger(id) || id <= 0) {
+    throw new AppError("ID inválido", 400);
+  }
+
+  const autor = autoresRepository.buscarAutoresId(id);
+
+  if (autor === undefined) {
+    throw new AppError("Autor inexistente", 404);
+  }
+
+  return autor;
 }
