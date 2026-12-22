@@ -9,5 +9,6 @@ router.get("/", autoresController.listarAutores)
 
 router.get("/:id", autoresController.buscarAutorPorId)
 
+router.post("/", autoresController.adicionarAutor)
 
 export default router

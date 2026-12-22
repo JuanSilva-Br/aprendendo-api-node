@@ -7,10 +7,14 @@ export function listarAutores(req, res){
 }
 
 export function buscarAutorPorId(req, res){
-    
     const autor = autoresService.buscarPorId(req.params.id)
     return res.status(200).json(autor);
-  
-   
+}
 
+export function adicionarAutor(req, res){
+    const dados = autoresService.autorAdicionar(req.body)
+    return res.status(201).json({
+        mensagem: "Autor criado com sucesso!",
+        dados: dados
+    })
 }
