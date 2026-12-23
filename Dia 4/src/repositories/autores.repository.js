@@ -43,6 +43,13 @@ export function atualizarAutorRepository(nome, nacionalidade, id){
     return autor
 }
 
+
+export function deleteAutorRepository(id){
+    const autorPos = copiaAutores.findIndex(autor => autor.id === id)
+    if(autorPos !== -1){
+        copiaAutores.splice(autorPos, 1)
+    } 
+}
 function gerarID(){
     proximoId += 1
     const idNovo = proximoId

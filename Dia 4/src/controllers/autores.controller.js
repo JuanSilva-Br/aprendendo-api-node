@@ -20,3 +20,8 @@ export function atualizarAutorController(req, res){
     const dados = autoresService.atualizarAutorService(req.body, req.params.id)
     return res.status(200).json(dados)
 }
+
+export function deleteAutorController(req, res){
+    autoresService.deleteAutorServices(req.params.id)
+    res.status(204).end()
+}

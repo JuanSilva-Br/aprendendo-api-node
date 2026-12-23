@@ -79,3 +79,11 @@ export function atualizarAutorService(dados, idTexto) {
   // 5. Só agora grava
   return autoresRepository.atualizarAutorRepository(nomeLimpo, nacionalidade, autorAtual.id);
 }
+
+export function deleteAutorServices(idTexto){
+    const autorAtual = buscarPorId(idTexto);
+    const id = Number(idTexto)
+    autoresRepository.deleteAutorRepository(id)
+
+  
+}
