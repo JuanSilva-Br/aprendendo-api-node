@@ -11,4 +11,5 @@ router.get("/:id", autoresController.buscarAutorPorId)
 
 router.post("/", autoresController.adicionarAutor)
 
+router.put("/:id", autoresController.atualizarAutorController)
 export default router

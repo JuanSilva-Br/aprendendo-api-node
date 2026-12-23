@@ -15,3 +15,8 @@ export function adicionarAutor(req, res){
     const dados = autoresService.autorAdicionar(req.body)
     return res.status(201).json(dados)
 }
+
+export function atualizarAutorController(req, res){
+    const dados = autoresService.atualizarAutorService(req.body, req.params.id)
+    return res.status(200).json(dados)
+}

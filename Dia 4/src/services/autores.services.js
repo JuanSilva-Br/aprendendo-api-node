@@ -13,7 +13,7 @@ export function buscarPorId(idTexto) {
   }
 
   const id = Number(idTexto);
-  if (!Number.isSafeInteger(id) || id <= 0) {
+  if (!Number.isInteger(id) || id <= 0) {
     throw new AppError("ID inválido", 400);
   }
 
@@ -44,4 +44,38 @@ export function autorAdicionar(dados){
     }
     
     return autoresRepository.adicionarAutor(nome, nacionalidade)
+}
+
+export function atualizarAutorService(dados, idTexto) {
+  // 1 e 3. Valida o id e confirma que o autor existe (lança 400 ou 404)
+  const autorAtual = buscarPorId(idTexto);
+
+  // 2. Valida os dados
+  if (typeof dados !== "object" || dados === null) {
+    throw new AppError("Informe os dados do autor", 400);
+  }
+
+  const { nome, nacionalidade } = dados;
+
+  if (typeof nome !== "string") {
+    throw new AppError("Informe um nome válido", 400);
+  }
+
+  const nomeLimpo = nome.trim();
+  if (nomeLimpo.length < 2 || nomeLimpo.length > 100) {
+    throw new AppError("Informe um nome válido", 400);
+  }
+
+  if (nacionalidade !== undefined && typeof nacionalidade !== "string") {
+    throw new AppError("Informe uma nacionalidade válida", 400);
+  }
+
+  // 4. O nome já pertence a OUTRO autor?
+  const outro = autoresRepository.consultaAutor(nomeLimpo.toLowerCase());
+  if (outro && outro.id !== autorAtual.id) {
+    throw new AppError("Já existe um autor com este nome", 409);
+  }
+
+  // 5. Só agora grava
+  return autoresRepository.atualizarAutorRepository(nomeLimpo, nacionalidade, autorAtual.id);
 }

@@ -31,6 +31,18 @@ export function adicionarAutor(nome, nacionalidade){
     return novoAutor
 }
 
+export function atualizarAutorRepository(nome, nacionalidade, id){
+
+    let autor = copiaAutores.find(autor => autor.id === id) // Consulta no array
+    if(autor){
+        autor.id = id
+        autor.nome = nome
+        autor.nacionalidade = nacionalidade
+    }
+    
+    return autor
+}
+
 function gerarID(){
     proximoId += 1
     const idNovo = proximoId
