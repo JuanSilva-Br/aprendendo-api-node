@@ -50,9 +50,18 @@ export function deleteAutorRepository(id){
         copiaAutores.splice(autorPos, 1)
     } 
 }
+
+export function patchAutorRepository(dados, id) {
+  const autor = copiaAutores.find(autor => autor.id === id);
+  if (autor) {
+    Object.assign(autor, dados);   // copia so as propriedades de dados para o autor
+  }
+  console.log(autor)
+  return autor;
+}
+
 function gerarID(){
     proximoId += 1
     const idNovo = proximoId
-
     return idNovo
 }

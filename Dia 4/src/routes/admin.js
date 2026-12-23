@@ -14,4 +14,6 @@ router.post("/", autoresController.adicionarAutor)
 router.put("/:id", autoresController.atualizarAutorController)
 
 router.delete("/:id", autoresController.deleteAutorController)
+
+router.patch("/:id", autoresController.patchAutorController)
 export default router

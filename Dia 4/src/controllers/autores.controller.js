@@ -25,3 +25,9 @@ export function deleteAutorController(req, res){
     autoresService.deleteAutorServices(req.params.id)
     res.status(204).end()
 }
+
+export function patchAutorController(req, res){
+    const dados = autoresService.patchAutorServices(req.params.id, req.body)
+    console.log(dados)
+    res.status(200).json(dados)
+}
