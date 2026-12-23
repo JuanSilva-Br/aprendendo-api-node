@@ -35,9 +35,9 @@ export function autorAdicionar(dados){
     }
 
     if (nome.trim().length < 2 || nome.trim().length > 100){ // verificar a quantidade de caracteres válidos
-        console.log(nome.trim().length)
         throw new AppError("Informe um nome válido", 400)
     }
+    
     const nomeAutor = autoresRepository.consultaAutor(nome.toLowerCase().trim(), nacionalidade)
     if (nomeAutor){
         throw new AppError("Já existe um autor com este nome", 409)

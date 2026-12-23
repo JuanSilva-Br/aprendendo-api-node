@@ -13,8 +13,5 @@ export function buscarAutorPorId(req, res){
 
 export function adicionarAutor(req, res){
     const dados = autoresService.autorAdicionar(req.body)
-    return res.status(201).json({
-        mensagem: "Autor criado com sucesso!",
-        dados: dados
-    })
+    return res.status(201).json(dados)
 }

@@ -22,12 +22,13 @@ export function consultaAutor(nome){
 }
 
 export function adicionarAutor(nome, nacionalidade){
-     copiaAutores.push({
-        id: gerarID(), 
-        nome: nome.trim(), 
-        nacionalidade: nacionalidade})
+    const novoAutor = {
+        id: gerarID(),
+        nome: nome.trim(),
+        nacionalidade: nacionalidade}   
+    copiaAutores.push(novoAutor)
     
-        return nome, nacionalidade
+    return novoAutor
 }
 
 function gerarID(){
