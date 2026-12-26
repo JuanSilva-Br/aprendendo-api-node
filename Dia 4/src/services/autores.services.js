@@ -109,3 +109,23 @@ export function patchAutorServices(idTexto, dados){
     
 
 }
+
+export function autorAdicionar(dados){
+    let nome = dados.nome
+    let nacionalidade = dados.nacionalidade
+
+    if(typeof nome != "string"){ // verifica se é um texto válido
+        throw new AppError("Informe um nome válido", 400)
+    }
+
+    if (nome.trim().length < 2 || nome.trim().length > 100){ // verificar a quantidade de caracteres válidos
+        console.log(nome.trim().length)
+        throw new AppError("Informe um nome válido", 400)
+    }
+    const nomeAutor = autoresRepository.consultaAutor(nome.toLowerCase().trim(), nacionalidade)
+    if (nomeAutor){
+        throw new AppError("Já existe um autor com este nome", 409)
+    }
+    
+    return autoresRepository.adicionarAutor(nome, nacionalidade)
+}

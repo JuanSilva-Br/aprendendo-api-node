@@ -13,6 +13,8 @@ export function buscarAutorPorId(req, res){
 
 export function adicionarAutor(req, res){
     const dados = autoresService.autorAdicionar(req.body)
+
+    res.location(`/autores/${dados.id}`)
     return res.status(201).json(dados)
 }
 
